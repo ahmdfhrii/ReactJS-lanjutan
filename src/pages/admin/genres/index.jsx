@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getGenres } from "../../../_services/genres";
+import { deleteGenre, getGenres } from "../../../_services/genres";
 
 export default function AdminGenres() {
   const [genres, setGenres] = useState([]);
@@ -17,6 +17,21 @@ export default function AdminGenres() {
 
     fetchData();
   }, []);
+
+  // FUNGSI DELETE YANG SUDAH AKTIF
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm("Apakah kamu yakin ingin menghapus genre ini?");
+
+    if (confirmDelete) {
+      try {
+        await deleteGenre(id);
+        setGenres(genres.filter((genre) => genre.id !== id));
+      } catch (error) {
+        console.error("Gagal menghapus genre:", error);
+        alert("Terjadi kesalahan saat menghapus genre.");
+      }
+    }
+  };
 
   return (
     <>
@@ -106,9 +121,9 @@ export default function AdminGenres() {
                       </td>
                       
                       <td className="px-4 py-3 flex items-center justify-center space-x-3">
-                        {/* Icon Edit */}
-                        <button
-                          type="button"
+                        {/* LINK EDIT YANG SUDAH AKTIF */}
+                        <Link
+                          to={`/admin/genres/edit/${genre.id}`}
                           className="text-blue-600 hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-400"
                           title="Edit"
                         >
@@ -126,11 +141,12 @@ export default function AdminGenres() {
                               d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                             ></path>
                           </svg>
-                        </button>
+                        </Link>
 
-                        {/* Icon Delete */}
+                        {/* TOMBOL DELETE YANG SUDAH AKTIF */}
                         <button
                           type="button"
+                          onClick={() => handleDelete(genre.id)}
                           className="text-red-600 hover:text-red-800 dark:text-red-500 dark:hover:text-red-400"
                           title="Delete"
                         >
