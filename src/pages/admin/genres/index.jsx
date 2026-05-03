@@ -18,7 +18,6 @@ export default function AdminGenres() {
     fetchData();
   }, []);
 
-  // FUNGSI DELETE YANG SUDAH AKTIF
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm("Apakah kamu yakin ingin menghapus genre ini?");
 
@@ -142,8 +141,6 @@ export default function AdminGenres() {
                             ></path>
                           </svg>
                         </Link>
-
-                        {/* TOMBOL DELETE YANG SUDAH AKTIF */}
                         <button
                           type="button"
                           onClick={() => handleDelete(genre.id)}

@@ -12,7 +12,6 @@ export default function GenreEdit() {
     
   });
 
-  // Fetch data genre yang akan diedit berdasarkan ID
   useEffect(() => {
     const fetchGenre = async () => {
       try {

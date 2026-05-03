@@ -15,6 +15,7 @@ import GenreCreate from "./pages/admin/genres/create"
 import BookEdit from "./pages/admin/books/edit"
 import ShowBook from "./pages/public/books/show"
 import GenreEdit from "./pages/admin/genres/edit"
+import AuthorEdit from "./pages/admin/authors/edit"
 
 function App() {
 
@@ -49,6 +50,7 @@ function App() {
             <Route path="authors">
               <Route index element={<AdminAuthors />} />
               <Route path="create" element={<AuthorCreate />} />
+              <Route path="edit/:id" element={<AuthorEdit />} />
             </Route>
 
             <Route path="genres">

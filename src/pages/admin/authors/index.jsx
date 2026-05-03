@@ -1,19 +1,36 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getAuthors } from "../../../_services/authors";
+import { deleteAuthor, getAuthors } from "../../../_services/authors";
 
 export default function AdminAuthors() {
   const [authors, setAuthors] = useState([]);
 
-
   useEffect(() => {
     const fetchData = async () => {
-      const authorsData = await getAuthors();
-      setAuthors(authorsData);
+      try {
+        const authorsData = await getAuthors();
+        setAuthors(authorsData);
+      } catch (error) {
+        console.error("Gagal mengambil data authors:", error);
+      }
     };
 
     fetchData();
   }, []);
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm("Apakah kamu yakin ingin menghapus author ini?");
+
+    if (confirmDelete) {
+      try {
+        await deleteAuthor(id);
+        setAuthors(authors.filter((author) => author.id !== id));
+      } catch (error) {
+        console.error("Gagal menghapus author:", error);
+        alert("Terjadi kesalahan saat menghapus author.");
+      }
+    }
+  };
 
   return (
     <>
@@ -106,8 +123,8 @@ export default function AdminAuthors() {
                         {author.bio}
                       </td>
                       <td className="px-4 py-3 flex items-center justify-center space-x-3">
-                        <button
-                          type="button"
+                        <Link
+                          to={`/admin/authors/edit/${author.id}`}
                           className="text-blue-600 hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-400"
                           title="Edit"
                         >
@@ -125,9 +142,11 @@ export default function AdminAuthors() {
                               d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                             ></path>
                           </svg>
-                        </button>
+                        </Link>
+
                         <button
                           type="button"
+                          onClick={() => handleDelete(author.id)}
                           className="text-red-600 hover:text-red-800 dark:text-red-500 dark:hover:text-red-400"
                           title="Delete"
                         >
@@ -146,6 +165,7 @@ export default function AdminAuthors() {
                             ></path>
                           </svg>
                         </button>
+
                       </td>
                     </tr>
                   ))
