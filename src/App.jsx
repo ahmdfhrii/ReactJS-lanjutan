@@ -35,7 +35,7 @@ function App() {
 
           {/* Auth */}
           <Route path="login" element={<Login />}/>
-          <Route path="login" element={<Register />}/>
+          <Route path="register" element={<Register />}/>
 
           {/* Admin */}
           <Route path="admin" element={<AdminLayout />}>
