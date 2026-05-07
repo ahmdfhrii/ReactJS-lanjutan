@@ -60,7 +60,7 @@ function App() {
             </Route>
 
           </Route>
-        </Routes>
+        </Routes> 
       </BrowserRouter>
     </>
   )

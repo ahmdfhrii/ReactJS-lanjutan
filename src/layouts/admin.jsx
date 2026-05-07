@@ -17,12 +17,13 @@ export default function AdminLayout() {
     if (role !== "admin" || !role){
       navigate("/")
     }
-  }, [token, decodedData, navigate]);
+  }, [token, decodedData, navigate, userInfo]);
 
   const handleLogout = async () => {
     if (token) {
       await logout({ token })
       localStorage.removeItem("userInfo")
+      localStorage.removeItem("accessToken")
     }
     navigate("/login")
   }

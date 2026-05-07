@@ -36,12 +36,6 @@ export default function Login() {
       localStorage.setItem("userInfo", JSON.stringify(response.user))
 
       return navigate(response.user.role === "admin" ? "/admin" : "/")
-      // if (response.user.role === "admin") {
-      //   return navigate('/admin')
-      // } else {
-      //   return navigate('/')
-      // }
-
     } catch (error) {
       setError(error?.response?.data?.message)
     } finally {
